@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>4. Fases de diseño - Curso Markdown - Tasca03 - Web</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Curso Markdown - Tasca03 - Web</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../primeros_pasos/" class="nav-link">1. Primeros pasos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../sgbd/" class="nav-link">2. SGBD: funciones y tipos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../anatomia/" class="nav-link">3. Anatomía relacional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">4. Fases de diseño</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../anatomia/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" class="nav-link disabled">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#el-ciclo-de-vida-fases-de-diseno-de-una-base-de-datos" class="nav-link">El ciclo de vida: Fases de diseño de una base de datos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h2 id="el-ciclo-de-vida-fases-de-diseno-de-una-base-de-datos">El ciclo de vida: Fases de diseño de una base de datos</h2>
+<p>Sentarse directamente frente al ordenador, abrir un programa como LibreOffice Base o Microsoft Access y empezar a crear tablas a ciegas es, sin lugar a dudas, el error más catastrófico que se puede cometer al abordar un proyecto de bases de datos.</p>
+<p>De la misma manera que ningún arquitecto comenzaría a poner ladrillos sin haber analizado el terreno y dibujado antes un plano exacto, la creación de una base de datos exige una rigurosa planificación. Si diseñamos mal la estructura interna porque no hemos entendido el abasto del problema inicial, el Sistema Gestor de Bases de Datos (SGBD) será incapaz de devolvernos la información correcta o tendrá que repetir el guardado de datos constantemente, volviéndose ineficiente.</p>
+<p>Para evitar este caos estructural, el desarrollo de una base de datos se divide en un "ciclo de vida" con fases secuenciales muy marcadas, que nos permiten avanzar escalonadamente desde las necesidades humanas del cliente hasta la lógica pura de la máquina informática.</p>
+<h3 id="analisis-y-toma-de-requisitos">Análisis y Toma de Requisitos</h3>
+<p>Antes de trazar ninguna línea de diseño, hay que averiguar <strong>qué queremos construir</strong>. En esta etapa inicial, los especialistas se reúnen con los futuros usuarios del sistema (empresas, trabajadores o clientes) para entender al máximo sus expectativas.</p>
+<p>El usuario a menudo no sabe de informática, pero conoce a la perfección su negocio (por ejemplo, sabe qué datos médicos son vitales para diagnosticar a un paciente). De estas entrevistas nace un documento funcional claro y sin tecnicismos que especifica qué se espera que gestione la base de datos para resultar útil al usuario laboral diario.</p>
+<h3 id="diseno-conceptual">Diseño Conceptual</h3>
+<p>Una vez sabemos exactamente qué necesitamos, pasamos a crear "el plano del arquitecto". El objetivo del diseño conceptual es plasmar la información obtenida del cliente mediante un estándar visual e intuitivo que sea muy fácil de leer.</p>
+<p>El plano más utilizado en esta fase es el <strong>Modelo Entidad-Relación (E/R)</strong> (que analizaremos en detalle a continuación). Es un diseño de alto nivel que se centra exclusivamente en identificar qué elementos (entidades) existen en nuestro mundo y cómo interactúan los unos con los otros. En este momento del plan, a ningún desarrollador le importa ni qué ordenador, ni qué sistema operativo ni qué programa de bases de datos se utilizará finalmente en el futuro.</p>
+<h3 id="diseno-logico">Diseño Lógico</h3>
+<p>Cuando nuestro plano en papel ha sido aprobado para cubrir todas las exigencias lógicas, necesitamos empezar a traducirlo a una estructura técnica que sí puedan procesar posteriormente los ordenadores. El diseño lógico toma el modelo conceptual (los dibujos) y lo transforma en un esquema metódico basado en la rigurosa organización tabular de los datos.</p>
+<p>En el mundo corporativo actual, el estándar indiscutible para esto es el <strong>Modelo Relacional</strong>. En esta etapa abstracta, nuestro amigable dibujo Entidad-Relación se convierte en un entramado arquitectónico de tablas, filas, y combinaciones de claves matemáticamente precisas que aseguran la consistencia y la ausencia de duplicados.</p>
+<h3 id="diseno-fisico">Diseño Físico</h3>
+<p>Es el último escalón del proceso. El diseño físico consiste en tomar toda la robusta estructura de tablas del diseño lógico y aplicarla materialmente dentro de un software o SGBD real y operativo (por ejemplo, PostgreSQL, Oracle DB o en nuestro caso pedagógico, LibreOffice Base).</p>
+<p>Aquí es donde por fin la teoría se convierte en práctica "haciendo clic". El técnico informático se sienta frente a la configuración de la máquina e interactúa dictaminando (mediante interfaces gráficas o por lenguaje estricto como SQL) en qué carpeta del disco duro del servidor se debe almacenar esa tabla, qué límite de capacidad (megabytes o número de caracteres) aceptará un campo de texto y qué muros de seguridad protegerán al sistema de ataques y filtraciones.</p>
+<hr />
+<p>A modo de síntesis, el trayecto desde un problema humano hasta una base de datos electrónica operativa debe evolucionar siempre en cascada a través de estos estadios de desarrollo:</p>
+<p><img alt="Fases del diseño de bases de datos (Conceptual, Lógico, Físico)" src="../img/tema2-001.png" /></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

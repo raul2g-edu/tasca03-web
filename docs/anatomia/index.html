@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>3. Anatomía relacional - Curso Markdown - Tasca03 - Web</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Curso Markdown - Tasca03 - Web</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../primeros_pasos/" class="nav-link">1. Primeros pasos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../sgbd/" class="nav-link">2. SGBD: funciones y tipos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">3. Anatomía relacional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../fases_diseno/" class="nav-link">4. Fases de diseño</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../sgbd/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../fases_diseno/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#anatomia-de-una-base-de-datos-relacional" class="nav-link">Anatomía de una Base de Datos Relacional</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h2 id="anatomia-de-una-base-de-datos-relacional">Anatomía de una Base de Datos Relacional</h2>
+<p>Como vimos en el punto anterior, el SGBD es el software que gobierna internamente toda la información almacenada. Pero para poder hacerlo de forma eficiente y sin errores, necesita organizar los datos bajo una estructura muy concreta. De entre todos los modelos que han existido a lo largo de la historia (jerárquicos, en red, NoSQL...), el <strong>Modelo Relacional</strong> sigue siendo el estándar organizativo universal indiscutible para la gestión administrativa, comercial y contable tradicional. Es el modelo que aprenderemos en este módulo y sobre el que trabajan los SGBD ofimáticos como LibreOffice Base.</p>
+<h3 id="por-que-se-llama-relacional">¿Por qué se llama "Relacional"?</h3>
+<p>El término "relacional" proviene de su brillante forma de solucionar el problema de la redundancia que vimos en el punto anterior. En lugar de meter absolutamente todos los datos de una empresa en una única "sábana" o lista gigante (como haríamos en un documento o una hoja de cálculo simple), este modelo <strong>divide lógicamente la información en apartados separados</strong> y luego <strong>establece vínculos o "relaciones"</strong> entre ellos.</p>
+<p>Piénsalo así: si guardamos toda la información de un instituto de una vez, tendríamos que escribir el nombre de un profesor y su correo electrónico treinta veces repetidas si imparte clase a treinta alumnos distintos. El modelo relacional detecta que esto es ineficiente y nos permite aislar las cosas. Creamos un listado <em>único</em> de profesores, un listado <em>único</em> de alumnos, y simplemente los "relacionamos" asociando un código entre ellos en el momento de la matrícula. Si el correo del profesor cambia, solo lo modificamos una vez en su listado aislado.</p>
+<h3 id="los-tres-elementos-de-su-anatomia">Los Tres Elementos de su Anatomía</h3>
+<p>En una base de datos relacional, la información se organiza visualmente en forma de cuadrículas o rejillas. Su anatomía completa se construye apilando tres bloques básicos elementales:</p>
+<ol>
+<li>
+<p><strong>La Tabla (o Entidad)</strong>:
+   Es el contenedor principal y de mayor jerarquía dentro de un archivo de base de datos. Una tabla agrupa <strong>exclusivamente</strong> información sobre un único "tema" lógico del mundo real. Por ejemplo, en el sistema de un instituto, nunca mezclaríamos ordenadores y exámenes académicos en el mismo sitio; tendríamos una tabla específica y exclusiva para <em>Alumnos</em>, otra totalmente separada para <em>Asignaturas</em> y otra para <em>Equipos Informáticos</em>. Las bases de datos corporativas suelen tener cientos de tablas simultáneas.</p>
+</li>
+<li>
+<p><strong>El Registro (Fila o Tupla)</strong>:
+   Si miramos el interior de una tabla de forma horizontal, cada línea completa o fila es un <strong>Registro</strong>. Representa un objeto, producto, matrícula o persona única. Tomando como ejemplo la tabla <em>Alumnos</em>, un registro será toda la franja horizontal que contiene toda la información de "Ana Gómez", y el siguiente registro será la información de "Luis Pérez". Cada vez que damos de alta a un usuario en una página web, el motor añade un registro a la tabla correspondiente.</p>
+</li>
+<li>
+<p><strong>El Campo (Columna o Atributo)</strong>:
+   Si miramos la tabla de forma vertical, veremos los <strong>Campos</strong>. Son las categorías exactas de información que hemos decidido recoger (las cabeceras). Actúan como las preguntas cerradas de un formulario en papel: <em>¿Cuál es tu Nombre?</em>, <em>¿Cuál es tu DNI?</em>, <em>¿En qué ciudad vives?</em>. Todos los registros (filas) de una tabla comparten obligatoriamente las mismas columnas, aunque las dejen en blanco. El cruce exacto entre una fila (Ana) y una columna determinada (su Ciudad) es donde se inyecta o aloja un dato real.</p>
+</li>
+</ol>
+<p><img alt="Tabla mostrando qué es un Registro, un Campo y un Dato" src="../img/tema1-012.png" /></p>
+<h3 id="las-piezas-clave-claves-primarias-y-foraneas">Las Piezas Clave: Claves Primarias y Foráneas</h3>
+<p>A medida que una base de datos crece, almacenar miles o millones de filas exige que el motor sepa distinguir unas tuplas de otras sin margen de error. Si tuviéramos tres alumnas que se llaman "Ana Gómez", el ordenador sufriría un colapso lógico al ordenarles sus notas si solo buscara por el cuadro del nombre. Para evitar esta ambigüedad, el modelo introdujo unas llaves muy concretas:</p>
+<ul>
+<li>
+<p><strong>Clave Primaria (Primary Key - PK)</strong>:
+  Es un campo especial (una columna) que se designa y bloquea para identificar de forma <strong>absolutamente única e irrepetible</strong> a cada registro de la tabla. Sus reglas son de hierro: un motor SGBD jamás aceptará crear dos filas que tengan el mismo valor de PK, y prohibirá terminantemente que un usuario deje ese campo totalmente vacío (Regla de la no nulidad).
+  <em>Ejemplos clásicos en la vida real:</em> El DNI/NIE oficial de un estudiante, la matrícula inconfundible de un coche, el número de la Seguridad Social, o simplemente un número ID informático autoincremental que la máquina va asignando sistemáticamente (+1, +2, +3).</p>
+</li>
+<li>
+<p><strong>Clave Foránea (Foreign Key - FK) o Clave Externa</strong>:
+  Aquí es donde ocurre la magia técnica de la palabra "Relacional". Cuando necesitamos que dos tablas separadas se crucen, simplemente creamos un campo especial, llamado <strong>Clave Foránea</strong>, y guardamos ahí el código PK de la base original. Ese simple valor numérico sirve de puente para que el SGBD pueda recuperar de inmediato toda la biografía asociada sin repetir datos en el disco duro.</p>
+</li>
+</ul>
+<p><img alt="Tablas con Claves primarias, claves foráneas y relaciones" src="../img/tema1-010.png" /></p>
+<h3 id="otros-objetos-fundamentales-de-la-base-de-datos">Otros objetos fundamentales de la base de datos</h3>
+<p>Aunque las "Tablas" son la estructura principal del Modelo Relacional y el <strong>único</strong> lugar donde se guardan los datos físicamente, los sistemas gestores de escritorio incorporan herramientas adicionales:</p>
+<ol>
+<li><strong>Las Consultas</strong>: Sirven para hacer preguntas complejas al SGBD y filtrar información.</li>
+<li><strong>Los Formularios</strong>: Proporcionan "caretas visuales" con casillas y botones para agregar o editar datos de forma cómoda.</li>
+<li><strong>Los Informes</strong>: Maquillan, estructuran y paginan los datos para convertirlos en documentos imprimibles.</li>
+</ol>
+<hr />
+<h3 id="ejemplo-visual-simplificado">Ejemplo visual simplificado</h3>
+<p><em>Fíjate cómo el valor "A001" de la primera tabla sirve de puente mágico en la segunda tabla.</em></p>
+<p><strong>Tabla 1: ALUMNOS (La Entidad Aislada Principal)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>ID_Alumno (PK)</strong></th>
+<th style="text-align: left;">Nombre Completo</th>
+<th style="text-align: left;">DNI Oficial</th>
+<th style="text-align: left;">Población</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A001</strong></td>
+<td style="text-align: left;">Ana Gómez</td>
+<td style="text-align: left;">12345678A</td>
+<td style="text-align: left;">Valencia</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A002</strong></td>
+<td style="text-align: left;">Luis Pérez</td>
+<td style="text-align: left;">87654321B</td>
+<td style="text-align: left;">Alicante</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabla 2: MATRICULAS (La Entidad Relacionada)</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID_Matricula (PK)</th>
+<th style="text-align: left;">Fecha de alta</th>
+<th style="text-align: left;"><strong>Alumno (FK)</strong></th>
+<th style="text-align: left;">Asignatura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MAT-1050</td>
+<td style="text-align: left;">12/09/2026</td>
+<td style="text-align: left;"><strong>A001</strong></td>
+<td style="text-align: left;">Aplicaciones Ofimáticas</td>
+</tr>
+<tr>
+<td style="text-align: left;">MAT-1051</td>
+<td style="text-align: left;">12/09/2026</td>
+<td style="text-align: left;"><strong>A002</strong></td>
+<td style="text-align: left;">Sistemas Periféricos</td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>2. SGBD: funciones y tipos - Curso Markdown - Tasca03 - Web</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Curso Markdown - Tasca03 - Web</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../primeros_pasos/" class="nav-link">1. Primeros pasos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">2. SGBD: funciones y tipos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../anatomia/" class="nav-link">3. Anatomía relacional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../fases_diseno/" class="nav-link">4. Fases de diseño</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../primeros_pasos/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../anatomia/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones" class="nav-link">El motor bajo el capó: Entendiendo los SGBD y sus funciones</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h2 id="el-motor-bajo-el-capo-entendiendo-los-sgbd-y-sus-funciones">El motor bajo el capó: Entendiendo los SGBD y sus funciones</h2>
+<p>En el punto anterior aprendimos que una Base de Datos es un almacén digital ordenado e inteligente de información, y que para gobernar ese almacén necesitamos un software especializado llamado <strong>Sistema Gestor de Bases de Datos (SGBD)</strong>. Pero, ¿qué hace realmente este software por dentro? ¿Por qué no nos basta con guardar los datos en una carpeta del sistema operativo y buscarlos manualmente?</p>
+<p>El propósito real de un SGBD es actuar como una <strong>capa intermediaria inteligente</strong> entre los datos almacenados físicamente en el disco duro y las personas o aplicaciones que necesitan consultarlos o modificarlos. Gracias a esta capa, ni el usuario ni la aplicación tienen que preocuparse nunca de <em>dónde</em> ni <em>cómo</em> se guardan los datos exactos en el hardware. El SGBD abstrae internamente toda esa complejidad física y nos ofrece una interfaz limpia y sencilla desde la que sólo tenemos que "preguntar" (realizar consultas) y obtener respuestas instantáneas.</p>
+<h3 id="funciones-fundamentales-de-un-sgbd">Funciones fundamentales de un SGBD</h3>
+<p>Para cumplir esa misión de intermediario inteligente, todo SGBD lleva incorporadas de fábrica un conjunto de funciones críticas. Son los "superpoderes" que lo separan radicalmente de guardar datos sueltos en una simple hoja de cálculo:</p>
+<ol>
+<li>
+<p><strong>Definición de datos (Crear la estructura).</strong>
+   Antes de guardar el primer dato, alguien tiene que "levantar el edificio": crear la base de datos en sí, diseñar cada tabla, decidir qué campos (columnas) tendrá cada una y de qué tipo será cada campo (texto, número, fecha...). El SGBD proporciona las herramientas necesarias para crear, modificar y eliminar esas estructuras en cualquier momento. En los SGBD corporativos, esto se hace mediante un lenguaje de programación especializado llamado <em>DDL</em> (Lenguaje de Definición de Datos). En los SGBD ofimáticos como LibreOffice Base, lo haremos cómodamente a través de asistentes visuales y formularios gráficos sin escribir una sola línea de código.</p>
+</li>
+<li>
+<p><strong>Manipulación de datos (El trabajo del día a día).</strong>
+   Una vez que la estructura está preparada, llega lo importante: trabajar con la información real. El SGBD permite realizar las cuatro operaciones esenciales sobre los registros:</p>
+</li>
+<li><em>Insertar</em> datos nuevos (dar de alta un paciente, registrar una venta).</li>
+<li><em>Consultar</em> datos existentes (buscar todos los clientes de Castellón).</li>
+<li><em>Modificar</em> datos (actualizar el teléfono de un proveedor).</li>
+<li><em>Eliminar</em> datos (dar de baja un artículo descatalogado).</li>
+</ol>
+<p>En los SGBD profesionales, estas operaciones se realizan con un lenguaje de consultas llamado <em>SQL</em>. En LibreOffice Base, las haremos también mediante formularios visuales y consultas diseñadas con asistentes gráficos.</p>
+<ol>
+<li><strong>Integridad de los datos (El vigilante de las reglas).</strong>
+   De nada sirve tener una base de datos enorme si los datos que contiene son incorrectos o incoherentes. El SGBD aplica automáticamente un conjunto de <em>reglas de validación</em> que impiden que se introduzca información errónea o absurda. Por ejemplo:</li>
+<li>Impide que dos alumnos tengan la misma Clave Primaria (el mismo ID).</li>
+<li>Impide que en una matrícula se anote un código de alumno que no exista en la tabla de alumnos (protección de la Clave Foránea).</li>
+<li>Impide que alguien escriba letras en un campo definido como numérico (la edad de una persona no puede ser "veintitrés").</li>
+</ol>
+<p>Si cualquier usuario o aplicación intenta romper una de estas reglas, el SGBD rechaza la operación en el acto y muestra un error. Así, la calidad de los datos queda protegida permanentemente.</p>
+<ol>
+<li>
+<p><strong>Control de concurrencia (Gestión de accesos simultáneos).</strong>
+   En una oficina o empresa real, muchas personas necesitan consultar o modificar los mismos datos al mismo tiempo. ¿Qué ocurre si dos administrativas intentan cambiar el teléfono del mismo cliente exactamente en el mismo segundo? Sin control, los datos colisionarían y se corromperían. El SGBD incorpora mecanismos internos de <em>bloqueo y turnos</em> que gestionan estas situaciones de forma transparente: mientras una persona está modificando un registro, el sistema puede bloquear temporalmente ese dato concreto para que nadie más lo altere hasta que la primera operación termine. Así se garantiza que todos los departamentos trabajen en paralelo sin que los datos se pisen entre sí.</p>
+</li>
+<li>
+<p><strong>Gestión de transacciones (Todo o nada).</strong>
+   Imagina que un hospital está trasladando la historia clínica de un paciente de un departamento a otro dentro de la base de datos. Esta operación implica dos pasos: primero, borrar el registro del departamento antiguo y, segundo, insertarlo en el nuevo. ¿Qué ocurre si el sistema falla justo después del primer paso pero antes del segundo? El registro habría desaparecido del departamento original sin llegar nunca al destino: información perdida. Para evitar esta situación, el SGBD agrupa automáticamente las operaciones que van juntas lógicamente en un bloque llamado <em>transacción</em>. La regla es de hierro: o se ejecutan <strong>todas</strong> las operaciones del bloque con éxito, o si falla cualquiera de ellas, el sistema <em>deshace automáticamente</em> todo lo que ya había hecho, dejando la base de datos exactamente como estaba antes de empezar. Nunca a medias.</p>
+</li>
+<li>
+<p><strong>Seguridad y autorizaciones (Control de acceso).</strong>
+   No todos los usuarios de una empresa deben poder ver o tocar toda la información. Un empleado de recepción necesita consultar datos de contacto de los pacientes, pero no debería poder acceder a sus historiales clínicos confidenciales ni, mucho menos, modificar la facturación. El SGBD permite definir <em>perfiles de usuario</em> con permisos muy detallados: quién puede leer, quién puede escribir, quién puede borrar, y sobre qué tablas o campos exactos. Este control estricto y granular protege la información sensible frente a accesos no autorizados, ya sean accidentales o intencionados.</p>
+</li>
+<li>
+<p><strong>Copias de seguridad y recuperación (Supervivencia ante fallos).</strong>
+   Los discos duros fallan, la electricidad se corta, los usuarios cometen errores y borran datos sin querer. Un SGBD serio incorpora mecanismos automáticos o programables de <em>copia de seguridad (backup)</em> que permiten guardar una "fotografía" periódica del estado de toda la base de datos. Si ocurre un desastre, el sistema es capaz de <em>recuperar (restore)</em> la base de datos al último punto seguro conocido, minimizando la pérdida de información. Esta capacidad de resiliencia es absolutamente crítica para cualquier empresa que dependa de sus datos (es decir, todas).</p>
+</li>
+<li>
+<p><strong>Diccionario de datos (El catálogo interno que lo sustenta todo).</strong>
+   Dentro de toda base de datos existe un registro oculto que el propio SGBD mantiene actualizado de forma automática. Este registro se llama <em>Diccionario de Datos</em> (o <em>catálogo del sistema</em>) y contiene la descripción exacta de cómo está organizada toda la información almacenada: qué tablas existen, qué campos tiene cada una, de qué tipo es cada campo, qué restricciones se han definido y qué relaciones cruzan unas tablas con otras. Es, en esencia, el "mapa del tesoro" que el motor consulta internamente cada vez que un usuario lanza una petición, para saber exactamente dónde y cómo buscar lo que se le pide. Todas las funciones anteriores dependen de este catálogo para funcionar correctamente.</p>
+</li>
+</ol>
+<p><img alt="Ejemplo visual explicando qué son los Metadatos o Diccionario de Datos" src="../img/tema1-011.png" /></p>
+<h3 id="tipos-de-sgbd">Tipos de SGBD</h3>
+<p>No todos los SGBD son iguales. Dependiendo de dónde vayan a funcionar y de cuánta gente los vaya a usar al mismo tiempo, los dividimos en dos grandes familias:</p>
+<h4 id="sgbd-ofimaticos-o-de-escritorio">SGBD Ofimáticos (o de Escritorio)</h4>
+<p>Están diseñados para ser instalados en el ordenador personal de un usuario o en una pequeña oficina. Son ideales para proyectos pequeños, registros de un comercio local o bases de datos de uso individual o de aprendizaje.</p>
+<ul>
+<li><strong>Características:</strong> Son muy visuales, fáciles de aprender y todo (la base de datos y el motor de consultas) suele guardarse empaquetado en un único archivo de ordenador que te puedes llevar en un pen-drive.</li>
+<li><strong>Ejemplos clásicos:</strong> <a href="https://www.microsoft.com/es-es/microsoft-365/access">Microsoft Access</a> y <strong><a href="https://es.libreoffice.org/">LibreOffice Base</a></strong> (el SGBD con el que trabajaremos de forma práctica en este módulo).</li>
+</ul>
+<h4 id="sgbd-corporativos-cliente-servidor">SGBD Corporativos (Cliente-Servidor)</h4>
+<p>Son los auténticos motores pesados de la industria tecnológica. Están diseñados para instalarse en grandes ordenadores (servidores) y atender las peticiones (consultas) de miles de usuarios al mismo tiempo de forma segura, a través de internet o una red de área local.</p>
+<ul>
+<li><strong>Características:</strong> No suelen tener una interfaz visual gráfica amigable por defecto (se operan desde la consola u otras aplicaciones satélite), son extremadamente robustos, gestionan millones de registros al instante y cuentan con exhaustivos sistemas de seguridad corporativa y copias de respaldo automatizadas.</li>
+<li><strong>Ejemplos clásicos:</strong> MySQL, MariaDB, PostgreSQL, Oracle Database o Microsoft SQL Server.</li>
+</ul>
+<h3 id="el-ecosistema-tecnologico-actual">El ecosistema tecnológico actual</h3>
+<p>Antes de que el Modelo Relacional dominara las oficinas, existieron bases de datos organizadas según el modelo <em>Jerárquico</em> o de <em>Red</em>, que hoy en día son auténticas piezas de museo. Sin embargo, no creas que "todo es Relacional" en el mundo moderno. Hoy en día existen potentes motores de bases de datos <strong>No Relacionales (NoSQL)</strong>, como <em>MongoDB</em> o <em>Redis</em>, diseñados para infraestructuras de Big Data, Redes Sociales o procesamiento masivo en la Nube. Aunque en este módulo de ofimática aprenderemos exclusivamente el SGBD Relacional, como futuro informático debes saber que ambos universos conviven.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

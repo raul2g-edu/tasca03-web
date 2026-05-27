@@ -1,0 +1,11 @@
+site_name: 'Curso Markdown - Tasca03 - Web'
+docs_dir: 'md'
+site_dir: 'docs'
+
+nav:
+    - Inicio: index.md
+    - '1. Primeros pasos': primeros_pasos.md
+    - '2. SGBD: funciones y tipos': sgbd.md
+    - '3. Anatomía relacional': anatomia.md
+    - '4. Fases de diseño': fases_diseno.md
+

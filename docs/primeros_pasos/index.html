@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>1. Primeros pasos - Curso Markdown - Tasca03 - Web</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Curso Markdown - Tasca03 - Web</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">1. Primeros pasos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../sgbd/" class="nav-link">2. SGBD: funciones y tipos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../anatomia/" class="nav-link">3. Anatomía relacional</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../fases_diseno/" class="nav-link">4. Fases de diseño</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../sgbd/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="2"><a href="#primeros-pasos-que-es-una-base-de-datos-y-por-que-la-necesitamos" class="nav-link">Primeros pasos: ¿Qué es una Base de Datos y por qué la necesitamos?</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h2 id="primeros-pasos-que-es-una-base-de-datos-y-por-que-la-necesitamos">Primeros pasos: ¿Qué es una Base de Datos y por qué la necesitamos?</h2>
+<p>Imagina por un momento el archivo de un hospital de Castellón hace cuarenta años. Miles de carpetas de cartón apiladas en estanterías infinitas. Si un médico necesitaba saber si un paciente era alérgico a la penicilina, alguien tenía que caminar hasta la sala de archivos, buscar la letra del apellido, localizar la carpeta exacta y leer los papeles uno por uno. Este sistema analógico era lento, ocupaba un enorme espacio físico y era propenso a errores catastróficos (como perder la única hoja donde constaba una alergia por archivarla mal, o recetar un medicamento contraindicado porque la ficha de la consulta no se había cruzado con la de urgencias).</p>
+<p>Con la llegada de la informática, el papel desapareció y la información pasó a guardarse en archivos y carpetas digitales. Básicamente, se hacía exactamente lo mismo que haces tú hoy en día en tu propio ordenador utilizando el sistema de ficheros tradicional de tu sistema operativo. Aunque este salto digital resolvió lógicamente los problemas de espacio físico y la lentitud extrema de tener que ir caminando a buscar papeles, gestionar miles de documentos de texto u hojas de cálculo inconexas a gran escala comenzó a presentar <strong>graves inconvenientes</strong>:</p>
+<ul>
+<li><strong>Redundancia (Duplicidad de datos):</strong> La misma información está copiada en muchos sitios. Si cambia el teléfono de un paciente, hay que buscar y actualizar manualmente todas las hojas de cálculo o ficheros donde aparece (admisión, consultas, facturación).</li>
+<li><strong>Dificultad de acceso:</strong> Para extraer datos combinados (ej. "dime todos los pacientes de Castellón alérgicos a la penicilina"), alguien tenía que abrir múltiples archivos y cruzar la información a mano, un proceso extremadamente lento.</li>
+<li><strong>Aislamiento e Incompatibilidad:</strong> Los datos estaban atrapados en diferentes formatos y programas que no se comunicaban entre sí.</li>
+</ul>
+<p>La solución definitiva a este caos son las <strong>Bases de Datos (BD)</strong>. Podemos definir una Base de Datos como un <strong>conjunto estructurado de información que ha sido almacenada sistemáticamente para su posterior uso y análisis</strong>. Piensa en ella como un almacén digital extremadamente ordenado e inteligente.</p>
+<p>Frente a los antiguos sistemas de ficheros, las bases de datos (especialmente las Relacionales) aportan <strong>ventajas críticas</strong>:</p>
+<ul>
+<li><strong>Reducción de la Redundancia:</strong> El dato (ej. el teléfono del paciente) se guarda una sola vez en un único lugar, y todos los departamentos consultan ese mismo punto.</li>
+<li><strong>Integridad de los datos:</strong> Las bases de datos imponen reglas lógicas para que la información no sea errónea o se corrompa (por ejemplo, impidiendo que asocies la ficha de un paciente a un código de médico que no existe dentro del hospital).</li>
+<li><strong>Independencia:</strong> Los datos almacenados son independientes de las aplicaciones. Puedes cambiar el programa que utilizas en la recepción sin tener que alterar o perder la base de datos de origen.</li>
+<li><strong>Concurrencia real:</strong> Múltiples usuarios pueden acceder y modificar datos al mismo tiempo. El ejemplo clásico es la compra de butacas de cine en internet: el sistema bloquea el asiento temporalmente para que dos personas no compren la misma butaca en el mismo segundo.</li>
+<li><strong>Rapidez:</strong> Tienen una estructura interna diseñada para buscar entre millones de registros en fracciones de segundo.</li>
+</ul>
+<p>Para gestionar este almacén masivo, por supuesto, no usamos el explorador de archivos para abrir carpetas; utilizamos un programa especializado llamado <strong>Sistema Gestor de Bases de Datos (SGBD)</strong>. Este software actúa como el "bibliotecario" informático definitivo. Se encarga de grabar y asegurar los datos en el disco duro de forma invisible para el usuario de a pie, y proporciona a las aplicaciones las herramientas necesarias para hacer preguntas complejas (<em>consultas</em>) y recibir respuestas inmediatas.</p>
+<p>Hoy en día, absolutamente todo lo que usas en tu vida interactúa por debajo con una base de datos gestionada por un SGBD: desde el catálogo infinito de películas de Netflix o la gran Pokédex de un videojuego, hasta el mastodóntico sistema mundial de reservas de vuelos. Entender cómo se almacenan y gobiernan las cosas por dentro te dará un conocimiento técnico imprescindible como futuro profesional TIC.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
